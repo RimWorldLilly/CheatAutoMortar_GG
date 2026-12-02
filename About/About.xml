@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Cheat Auto Mortar</name>
+  <author>Custom</author>
+  <supportedVersions>
+    <li>1.4</li>
+    <li>1.5</li>
+    <li>1.6</li>
+  </supportedVersions>
+  <packageId>custom.cheatautomortar</packageId>
+  <description>거리 제한 없음, 탄약 무한, 100% 명중 자동 치트 박격포입니다.</description>
+</ModMetaData>

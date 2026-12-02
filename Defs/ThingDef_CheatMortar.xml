@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 1. 치트 박격포 본체 (1x1 크기, 강철 1개 소모) -->
+  <ThingDef ParentName="Turret_Mortar">
+    <defName>Turret_CheatAutoMortar_GG</defName>
+    <label>치트 자동 박격포 구글</label>
+    <description>1칸 크기와 강철 1개로 건설되며, 사거리 제한 없이 조준 시간 0초로 무한한 고폭탄을 자동 발사합니다.</description>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Security/TurretMortar_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1000000</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>1</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>20</Beauty>
+    </statBases>
+    <costList Inherit="False">
+      <Steel>1</Steel>
+    </costList>
+    <researchPrerequisites Inherit="False" />
+    <building>
+      <turretGunDef>Artillery_CheatAutoMortar</turretGunDef>
+      <turretBurstWarmupTime>0</turretBurstWarmupTime>
+      <turretBurstCooldownTime>0.5</turretBurstCooldownTime>
+      <turretTopRotSpeed>9999</turretTopRotSpeed>
+    </building>
+    <!-- 정착민 조종(CompMannable) 및 총열 교체(CompRefuelable) 제거 -->
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_Breakdownable"/>
+    </comps>
+  </ThingDef>
+
+  <!-- 2. 치트 박격포 포신 (무한 탄약, 사거리 무한, 조준 0초) -->
+  <ThingDef ParentName="BaseArtilleryWeapon">
+    <defName>Artillery_CheatAutoMortar</defName>
+    <label>치트 자동 박격포 포신</label>
+    <description>탄약 장전 없이 무한히 사격하는 자동 박격포 포신입니다.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/TurretMortar_Top</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <!-- 탄약 장전 컴포넌트(CompChangeableProjectile) 제거 -->
+    <comps Inherit="False" />
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_Shell_CheatHighExplosive</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <minRange>0</minRange>
+        <range>9999</range>
+        <forcedMissRadius>0</forcedMissRadius>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Mortar_LaunchA</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>16</muzzleFlashScale>
+        <requireLineOfSight>false</requireLineOfSight>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!-- 3. 무한 발사용 고폭탄 투사체 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Shell_CheatHighExplosive</defName>
+    <label>치트 고폭탄</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>250</damageAmountBase>
+      <explosionRadius>4.9</explosionRadius>
+      <speed>120</speed>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+    </projectile>
+  </ThingDef>
+</Defs>
