@@ -2,11 +2,32 @@
 <ModMetaData>
   <name>Cheat Auto Mortar</name>
   <author>Custom</author>
-  <supportedVersions>
-    <li>1.4</li>
-    <li>1.5</li>
-    <li>1.6</li>
-  </supportedVersions>
   <packageId>custom.cheatautomortar</packageId>
-  <description>거리 제한 없음, 탄약 무한, 100% 명중 자동 치트 박격포입니다.</description>
+  <url>https://github.com/RimWorldLilly/CheatAutoMortar_GG</url>
+  <supportedVersions><li>1.4</li><li>1.5</li><li>1.6</li></supportedVersions>
+  <description>강철 1개로 건설하는 1x1 크기의 자동 치트 박격포를 추가합니다. 본체와 전용 포신, 고폭탄 발사체를 별도 Def로 구성하며, 탄약 장전 없이 자동으로 발사하도록 설정되어 있습니다.
+
+[주요 기능]
+• 건물: Turret_CheatAutoMortar_GG를 추가합니다. 1x1 크기이며 강철 1개만 필요하고, 내구도는 1,000,000, 가연성은 0, 건설 작업량은 1로 설정되어 있습니다. 연구 선행 조건은 없습니다.
+• 자동 발사: 바닐라 박격포 본체 Def를 기반으로 하되 전용 자동 포신 Def를 연결합니다. 포탑 준비 시간은 0초이며 재발사 대기 시간은 0.5초입니다.
+• 탄약 무한 구조: 포신의 탄약 변경/재장전 컴포넌트를 제거하고 전용 고폭 발사체를 직접 사용합니다. 별도의 포탄 재고를 보충할 필요가 없습니다.
+• 사거리 및 조준: 최소 사거리 0, 최대 사거리 9,999, 강제 빗나감 반경 0, 시야선 검사 비활성화로 설정되어 있습니다. 최대 사거리는 매우 길지만 게임 내 좌표 범위에서 유한한 값입니다.
+• 발사체: 전용 고폭탄은 피해량 250, 폭발 반경 4.9, 속도 120, 상공 비행 설정을 사용합니다.
+
+[적용 범위 및 주의]
+• About에 표시된 지원 버전은 1.4, 1.5, 1.6입니다. RimWorld 1.7 호환성은 이 메타데이터에서 선언하지 않습니다.
+• XML Def 기반이며 별도 C# 코드나 Harmony 패치를 포함하지 않습니다.
+• 강제 빗나감 반경을 0으로 설정하지만 이는 폭발 범위 내 아군 안전을 보장하는 설정이 아닙니다. 자동 포탑이 발사하는 폭발물의 아군 피해 가능성에 주의하세요.
+
+English
+Adds a 1x1 cheat automatic mortar turret built for one Steel. The building, dedicated turret gun, and explosive projectile are separate XML Defs.
+
+The turret has 1,000,000 hit points, zero flammability, one unit of construction work, no research prerequisite, zero warmup, and a 0.5-second burst cooldown. Its gun omits the ammunition/reload component and fires a dedicated high-explosive projectile directly.
+
+The verb is configured with minimum range 0, maximum range 9,999, forced-miss radius 0, and no line-of-sight requirement. The projectile deals 250 damage, has a 4.9-cell explosion radius, and travels at speed 120. A forced-miss radius of zero does not provide blast-radius ally protection.
+
+This is XML Def content and does not include C# or Harmony. The metadata declares support for RimWorld 1.4, 1.5, and 1.6 only; RimWorld 1.7 support is not declared.
+
+More details &amp; source code: https://github.com/RimWorldLilly/CheatAutoMortar_GG#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.3</modVersion>
 </ModMetaData>
